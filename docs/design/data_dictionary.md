@@ -1,6 +1,6 @@
 # Phase II Data Dictionary
 
-This draft documents the seven tables in [the current ERD](erd.png). The [normalization notes](normalization.md) map the Excel columns to the design. The workbook supplies reference records. The application will capture collections and warehouse receipts.
+This dictionary documents the tables in the [Phase II ERD](erd.png). The [normalization notes](normalization.md) map source columns to the design. R3PACK supplies reference records. The application captures deliveries, empty-bottle collections, and warehouse receipts.
 
 **Required** means a value is needed whenever the row exists. **Unique** refers to the value in that column by itself. For `PRODUCT_COMPONENT`, uniqueness applies to the two columns together. All imported reference fields below are planned as required because the source rows contain values for them.
 
@@ -65,6 +65,7 @@ One row identifies one collection recorded for a retailer.
 | --- | --- | --- | --- | --- |
 | `collection_id` | Identifier of the collection record | PK | Yes | Yes |
 | `retailer_code` | Retailer where the bottles were collected | FK to `RETAILERS.retailer_code` | Yes | No |
+| `collected_at` | Date and time of collection at the retailer | — | Yes | No |
 
 A retailer can have zero or many collections. Each collection belongs to one retailer.
 
@@ -76,9 +77,66 @@ One row identifies the warehouse receipt for a collection that arrives in one ba
 | --- | --- | --- | --- | --- |
 | `receipt_id` | Identifier of the warehouse receipt | PK | Yes | Yes |
 | `collection_id` | Collection that the warehouse received | FK to `COLLECTIONS.collection_id` | Yes | Yes |
+| `received_at` | Date and time the warehouse received the collection | — | Yes | No |
 
 Each receipt refers to exactly one collection. A collection can have zero receipts while it is in transit and one once the warehouse records it.
 
-## Pending Design
+## DELIVERIES
 
-Add bottle types and the detail rows that record quantities by type at collection and warehouse receipt. Update this dictionary and the ERD together when those tables are defined.
+One row identifies one beverage bottle delivery to a retailer.
+
+| Column | Meaning | Key or reference | Required | Unique |
+| --- | --- | --- | --- | --- |
+| `delivery_id` | Identifier of the delivery | PK | Yes | Yes |
+| `retailer_code` | Retailer receiving the delivery | FK to `RETAILERS.retailer_code` | Yes | No |
+| `delivered_at` | Date and time of delivery | — | Yes | No |
+
+## BOTTLE_TYPES
+
+One row identifies a bottle type used by the distributor. Bottle types use operational codes. A category from the R3PACK workbook can be linked when an appropriate match is known.
+
+| Column | Meaning | Key or reference | Required | Unique |
+| --- | --- | --- | --- | --- |
+| `bottle_type_code` | Identifier of the bottle type | PK | Yes | Yes |
+| `bottle_type_name` | Name used to identify the type on collection and delivery forms | — | Yes | No |
+| `packaging_code` | Related reference category, when a match is available | FK to `PACKAGING.packaging_code` | No | No |
+
+## DELIVERY_LINES
+
+One row gives the number of bottles of one type in one delivery. The composite primary key is `(delivery_id, bottle_type_code)`.
+
+| Column | Meaning | Key or reference | Required | Unique |
+| --- | --- | --- | --- | --- |
+| `delivery_id` | Delivery containing these bottles | Part of PK. FK to `DELIVERIES.delivery_id` | Yes | No |
+| `bottle_type_code` | Type of bottle delivered | Part of PK. FK to `BOTTLE_TYPES.bottle_type_code` | Yes | No |
+| `delivered_qty` | Number of bottles of this type delivered | — | Yes | No |
+
+## COLLECTION_LINES
+
+One row gives the number of empty bottles of one type accepted at the retailer during one collection. The composite primary key is `(collection_id, bottle_type_code)`.
+
+| Column | Meaning | Key or reference | Required | Unique |
+| --- | --- | --- | --- | --- |
+| `collection_id` | Collection containing these bottles | Part of PK. FK to `COLLECTIONS.collection_id` | Yes | No |
+| `bottle_type_code` | Type of empty bottle collected | Part of PK. FK to `BOTTLE_TYPES.bottle_type_code` | Yes | No |
+| `collected_qty` | Number of empty bottles of this type accepted at the retailer | — | Yes | No |
+
+## WAREHOUSE_RECEIPT_LINES
+
+One row records what the warehouse counted for one bottle type in one receipt. The composite primary key is `(receipt_id, bottle_type_code)`.
+
+| Column | Meaning | Key or reference | Required | Unique |
+| --- | --- | --- | --- | --- |
+| `receipt_id` | Receipt for the collection that reached the warehouse | Part of PK. FK to `WAREHOUSE_RECEIPTS.receipt_id` | Yes | No |
+| `bottle_type_code` | Type of bottle counted or expected | Part of PK. FK to `BOTTLE_TYPES.bottle_type_code` | Yes | No |
+| `received_qty` | Total bottles physically counted, including damaged bottles | — | Yes | No |
+| `damaged_qty` | Bottles in the received count found damaged | — | Yes | No |
+
+## Quantity and Reconciliation Rules
+
+- Record bottle quantities as whole counts. Each delivery or collection line records a positive count. A warehouse line may record zero when an expected type is missing.
+- For each warehouse line, `0 ≤ damaged_qty ≤ received_qty`. The count received in good condition is `received_qty - damaged_qty`.
+- A collection can have zero or one warehouse receipt. Its receipt can have multiple lines, with a maximum of one line per bottle type.
+- Compare collection and receipt quantities for the same collection and bottle type. The difference `collected_qty - received_qty` shows physical shortages or overages. Report damaged bottles alongside the difference.
+- For retailer bottle balances, deliveries and returns can be grouped by retailer and bottle type. Confirm whether damaged bottles count as credited returns before defining the final credit rule.
+- Transaction records entered for testing must be labeled as simulated in the test data. The R3PACK reference workbook supplies store, product, packaging, and component data.
