@@ -128,6 +128,7 @@ Published business process diagram(https://viewer.diagrams.net/?tags=%7B%7D&ligh
 [Download the diagram PDF](docs/business_process/business_process_diagram.pdf)
 
 [Read the process explanation](docs/business_process/business_process_explanation.pdf)
+
 10. Future Improvements
 
 Future improvements may include barcode scanning, automated shortage notifications, mobile collection recording, and integration with distributor inventory management systems.
