@@ -5,20 +5,21 @@ WHENEVER SQLERROR EXIT SQL.SQLCODE
 
 ALTER SESSION SET CONTAINER = CDB$ROOT;
 
-SELECT p.name AS pdb_name,
+SELECT CAST(p.name AS VARCHAR2(30)) AS pdb_name,
        p.open_mode,
        d.log_mode,
-       TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS TZH:TZM') AS checked_at
+       CAST(TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS TZH:TZM')
+           AS VARCHAR2(26)) AS checked_at
 FROM v$pdbs p
 CROSS JOIN v$database d
 WHERE p.name = 'B_29295_JOSIANE_BOTTLE_DB';
 
 ALTER SESSION SET CONTAINER = b_29295_josiane_bottle_db;
 
-SELECT SYS_CONTEXT('USERENV', 'CON_NAME') AS pdb_name,
-       username,
-       default_tablespace,
-       temporary_tablespace
+SELECT CAST(SYS_CONTEXT('USERENV', 'CON_NAME') AS VARCHAR2(30)) AS pdb_name,
+       CAST(username AS VARCHAR2(16)) AS username,
+       CAST(default_tablespace AS VARCHAR2(16)) AS default_ts,
+       CAST(temporary_tablespace AS VARCHAR2(16)) AS temp_ts
 FROM dba_users
 WHERE username = 'JOSIANE_ADMIN';
 
@@ -31,8 +32,8 @@ WITH project_files AS (
     FROM dba_temp_files
     WHERE tablespace_name = 'BOTTLE_TEMP'
 )
-SELECT SYS_CONTEXT('USERENV', 'CON_NAME') AS pdb_name,
-       f.tablespace_name,
+SELECT CAST(SYS_CONTEXT('USERENV', 'CON_NAME') AS VARCHAR2(30)) AS pdb_name,
+       CAST(f.tablespace_name AS VARCHAR2(12)) AS tablespace,
        ROUND(f.bytes / 1048576, 2) AS current_mb,
        f.autoextensible,
        ROUND(f.increment_by * t.block_size / 1048576, 2) AS next_mb,
