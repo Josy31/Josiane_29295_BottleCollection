@@ -1,3 +1,6 @@
+-- Akimanizanye Kayondo Josiane | Student ID 29295 | Group B
+-- Beverage Distribution Empty Bottle Collection and Reconciliation System
+
 WHENEVER SQLERROR EXIT SQL.SQLCODE
 
 BEGIN
