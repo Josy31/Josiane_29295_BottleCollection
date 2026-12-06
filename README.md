@@ -1,10 +1,16 @@
 Beverage Distribution Empty Bottle Collection and Reconciliation System
+
 Student Akimanizanye Kayondo Josiane · 
-ID 29295 · 
+ID 29295 ·
+
 Group B  
+
 Course INSY 8311: Database Development with PL/SQL
+
 Instructor Eric Maniraguha  
+
 Academic year 2026–2027 
+
 Domain: Logistics and Supply Chain
 
 Downloads and project files
@@ -21,14 +27,14 @@ Beverage distributors need to know how many returnable bottles went to each reta
 The project records bottle deliveries and retailer pickups, calculates outstanding balances, identifies warehouse shortages, protects transaction records with database constraints and PL/SQL, and provides reconciliation reports. Oracle APEX is the planned interface for authorized users.
 Phase progress
 Phase	Work completed or remaining	Files on GitHub
-0 — Research and proposal	The project topic and proposed Oracle APEX interface were approved.	Dataset card
-I — Business process modeling	Modeled collection, warehouse verification, discrepancy investigation, and balance updates.	Business process diagram · Process explanation
-II — Data sourcing and normalization	Mapped the reference data and modeled the operational tables. Documented normalization through third normal form.	Workbook · Normalization
-III — Database creation	Set up the project PDB, schema owner, and tablespaces. The setup scripts include archive logging and verification.	Database setup
-IV — Tables, data loading, and validation	Created the 12-table schema, constraints, indexes, and three reporting views in Oracle. Loaded 320 reference rows. All five staging-to-final counts matched in Oracle.	Data dictionary · ERD · Editable ERD
-V — PL/SQL development	Created three write procedures, four functions, one package with a bulk report, and four analytics queries. All 31 application checks passed in Oracle.	Scripts and test evidence are saved locally for upload.
-VI — Advanced programming and auditing	Holiday calendar, date checks, audit package, six transaction triggers, and audit test scripts are saved locally. SQL Trace, TKPROF, access-control testing, and the Phase VI report are in progress.	Phase VI files are saved locally for upload.
-VII — Documentation, innovation, and presentation	Oracle APEX interface, final documentation, and presentation are planned.	Deliverables will be added when ready.
+0: Research and proposal	The project topic and proposed Oracle APEX interface were approved.	Dataset card
+I: Business process modeling	Modeled collection, warehouse verification, discrepancy investigation, and balance updates.	Business process diagram · Process explanation
+II: Data sourcing and normalization	Mapped the reference data and modeled the operational tables. Documented normalization through third normal form.	Workbook · Normalization
+III: Database creation	Set up the project PDB, schema owner, and tablespaces. The setup scripts include archive logging and verification.	Database setup
+IV: Tables, data loading, and validation	Created the 12-table schema, constraints, indexes, and three reporting views in Oracle. Loaded 320 reference rows. All five staging-to-final counts matched in Oracle.	Data dictionary · ERD · Editable ERD
+V: PL/SQL development	Created three write procedures, four functions, one package with a bulk report, and four analytics queries. All 31 application checks passed in Oracle.	Scripts and test evidence are saved locally for upload.
+VI: Advanced programming and auditing	Holiday calendar, date checks, audit package, six transaction triggers, and audit test scripts are saved locally. SQL Trace, TKPROF, access-control testing, and the Phase VI report are in progress.	Phase VI files are saved locally for upload.
+VII: Documentation, innovation, and presentation	Oracle APEX interface, final documentation, and presentation are planned.	Deliverables will be added when ready.
 Data source and cleaning
 The real reference data comes from the R3PACK WP3 Dataset for Deliverable D3.4, published on Zenodo under CC BY 4.0. The original workbook contains 13 worksheets and 10,142 data rows. Five sheets supply the 320 reference rows used in Oracle. Delivery, collection, and warehouse-receipt transactions used in tests are simulated.
 Workbook sheet	Oracle table	Rows loaded
@@ -68,7 +74,7 @@ Order	Folder	Run or review
 7	`plsql/triggers/`	Run `01_create_holidays_and_audit_log.sql`, `02_load_holidays_and_check_date.sql`, `03_pkg_bottle_guard.sql`, and `04_protect_transactions.sql`.
 8	`tests/` and `queries/`	Run `phase_vi_audit_tests.sql` and review the saved audit entries with `phase_vi_audit_queries.sql`.
 Testing and evidence
-Phase IV — The validation compared all five staging tables with the final tables. The index comparison showed a full scan with the delivery index excluded and an index range scan on `IX_BTL_DELIV_RETAILER_DATE` when available. The optimizer's estimated cost was 2 and 0, respectively.
+Phase IV: The validation compared all five staging tables with the final tables. The index comparison showed a full scan with the delivery index excluded and an index range scan on `IX_BTL_DELIV_RETAILER_DATE` when available. The optimizer's estimated cost was 2 and 0, respectively.
 Phase V: All 31 checks passed, covering valid and rejected inputs, bottle-count boundaries, duplicate receipt prevention, and batch fetching. A failed second receipt line raised `ORA-20133` and left both receipt-header and receipt-line counts at zero. The analytics demo verified latest pickups, changes in quantities, running balances, and shortage rankings. Simulated rows were rolled back.
 
 Phase VI: The rule evaluates dates in Kigali time and blocks writes on weekdays and registered public holidays. A compound trigger counts the rows affected by each warehouse-receipt-line statement. The audit logger commits its entries independently so denied attempts remain visible after rollback. The audit test screenshot is saved locally for submission.
