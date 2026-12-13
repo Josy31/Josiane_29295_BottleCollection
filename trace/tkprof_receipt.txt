@@ -1,0 +1,336 @@
+
+TKPROF: Release 21.0.0.0.0 - Development on Sun Dec 6 18:02:58 2026
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: C:\APP\KAYON\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_28008.trc
+Sort options: default
+
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing 
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+SQL ID: 8314jxj7477pd Plan Hash: 0
+
+SAVEPOINT RECORD_RECEIPT_WORK
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+Parsing user id: 108     (recursive depth: 1)
+********************************************************************************
+
+SQL ID: du44u5pk3wwyq Plan Hash: 3017831715
+
+SELECT COLLECTED_AT 
+FROM
+ COLLECTIONS WHERE COLLECTION_ID = :B1 FOR UPDATE
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          2          1           0
+Fetch        1      0.00       0.00          0          0          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          2          1           1
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  FOR UPDATE  (cr=2 pr=0 pw=0 time=63 us starts=1)
+         1          1          1   TABLE ACCESS BY INDEX ROWID COLLECTIONS (cr=2 pr=0 pw=0 time=48 us starts=1 cost=0 size=22 card=1)
+         1          1          1    INDEX UNIQUE SCAN PK_COLLECTIONS (cr=1 pr=0 pw=0 time=32 us starts=1 cost=0 size=0 card=1)(object id 75823)
+
+********************************************************************************
+
+SQL ID: g0hf00vf0f0u9 Plan Hash: 2801408442
+
+SELECT COUNT(*) 
+FROM
+ COLLECTION_LINES WHERE COLLECTION_ID = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          1          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          1          0           1
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=1 pr=0 pw=0 time=56 us starts=1)
+         2          2          2   INDEX RANGE SCAN PK_COLLECTION_LINES (cr=1 pr=0 pw=0 time=38 us starts=1 cost=0 size=13 card=1)(object id 75826)
+
+********************************************************************************
+
+SQL ID: dkhcgut0w10v7 Plan Hash: 1497767561
+
+INSERT INTO WAREHOUSE_RECEIPTS (COLLECTION_ID, RECEIVED_AT) 
+VALUES
+ (:B2 , :B1 ) RETURNING RECEIPT_ID INTO :O0 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          1          1         10           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          1          1         10           1
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  LOAD TABLE CONVENTIONAL  WAREHOUSE_RECEIPTS (cr=2 pr=1 pw=0 time=3692 us starts=1)
+         1          1          1   SEQUENCE  ISEQ$$_75811 (cr=0 pr=0 pw=0 time=66 us starts=1)
+
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  db file sequential read                         1        0.00          0.00
+********************************************************************************
+
+SQL ID: a9v1q0hjmmtw4 Plan Hash: 3105715637
+
+SELECT HOLIDAY_NAME 
+FROM
+ HOLIDAYS WHERE HOLIDAY_DATE = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        0      0.00       0.00          0          0          0           0
+Execute      3      0.00       0.00          0          0          0           0
+Fetch        3      0.00       0.00          0          3          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        6      0.00       0.00          0          3          0           0
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 2)
+********************************************************************************
+
+SQL ID: 4gjxt0gjw1z96 Plan Hash: 2933315763
+
+INSERT INTO AUDIT_LOG ( USERNAME, POLICY_DATE, TABLE_NAME, OPERATION, RESULT, 
+  DECISION_REASON ) 
+VALUES
+ ( SYS_CONTEXT('USERENV', 'SESSION_USER'), :B5 , :B4 , :B3 , :B2 , :B1 ) 
+  RETURNING AUDIT_ID INTO :O0 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        0      0.00       0.00          0          0          0           0
+Execute      3      0.00       0.00          0          0         15           3
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          0         15           3
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 2)
+********************************************************************************
+
+SQL ID: 8ggw94h7mvxd7 Plan Hash: 0
+
+COMMIT
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        3      0.00       0.00          0          0          0           0
+Execute      5      0.00       0.00          0          0          5           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        8      0.00       0.00          0          0          5           0
+
+Misses in library cache during parse: 0
+Parsing user id: 108     (recursive depth: 2)
+********************************************************************************
+
+SQL ID: 7ru2xf7bn0j7v Plan Hash: 712466369
+
+SELECT COUNT(*) 
+FROM
+ COLLECTION_LINES WHERE COLLECTION_ID = :B2 AND BOTTLE_TYPE_CODE = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      2      0.00       0.00          0          0          0           0
+Fetch        2      0.00       0.00          0          2          0           2
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        5      0.00       0.00          0          2          0           2
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=1 pr=0 pw=0 time=57 us starts=1)
+         1          1          1   INDEX UNIQUE SCAN PK_COLLECTION_LINES (cr=1 pr=0 pw=0 time=39 us starts=1 cost=0 size=75 card=1)(object id 75826)
+
+********************************************************************************
+
+SQL ID: 419xxyrqj54b7 Plan Hash: 0
+
+INSERT INTO WAREHOUSE_RECEIPT_LINES ( RECEIPT_ID, BOTTLE_TYPE_CODE, 
+  RECEIVED_QTY, DAMAGED_QTY ) 
+VALUES
+ (:B4 , :B3 , :B2 , :B1 )
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      2      0.00       0.00          1          1         18           2
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          1          1         18           2
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  LOAD TABLE CONVENTIONAL  WAREHOUSE_RECEIPT_LINES (cr=4 pr=1 pw=0 time=4417 us starts=1)
+
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  db file sequential read                         1        0.00          0.00
+********************************************************************************
+
+SQL ID: 23dnt4ncu5vdt Plan Hash: 1957763748
+
+UPDATE AUDIT_LOG SET ROWS_AFFECTED = :B2 
+WHERE
+ AUDIT_ID = :B1 AND TABLE_NAME = 'WAREHOUSE_RECEIPT_LINES' AND RESULT = 
+  'ALLOWED'
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      2      0.00       0.00          0          4          6           2
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          4          6           2
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 2)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  UPDATE  AUDIT_LOG (cr=2 pr=0 pw=0 time=125 us starts=1)
+         1          1          1   TABLE ACCESS BY INDEX ROWID AUDIT_LOG (cr=2 pr=0 pw=0 time=35 us starts=1 cost=1 size=29 card=1)
+         1          1          1    INDEX UNIQUE SCAN PK_AUDIT_LOG (cr=1 pr=0 pw=0 time=17 us starts=1 cost=0 size=0 card=1)(object id 75942)
+
+********************************************************************************
+
+SQL ID: 65t9zjajzzfh7 Plan Hash: 0
+
+ROLLBACK TO PHASE_VI_TRACE_WORK
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0         69           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0         69           0
+
+Misses in library cache during parse: 0
+Parsing user id: 108     (recursive depth: 1)
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        0      0.00       0.00          0          0          0           0
+Execute      0      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        0      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse       11      0.00       0.00          0          0          0           0
+Execute     22      0.00       0.01          2          8        124           8
+Fetch        7      0.00       0.00          0          6          0           4
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       40      0.00       0.01          2         14        124          12
+
+Misses in library cache during parse: 0
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  db file sequential read                         2        0.00          0.00
+
+   11  user  SQL statements in session.
+    0  internal SQL statements in session.
+   11  SQL statements in session.
+********************************************************************************
+Trace file: C:\APP\KAYON\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_28008.trc
+Trace file compatibility: 12.2.0.0
+Sort options: default
+
+       1  session in tracefile.
+      11  user  SQL statements in trace file.
+       0  internal SQL statements in trace file.
+      11  SQL statements in trace file.
+      11  unique SQL statements in trace file.
+     154  lines in trace file.
+       0  elapsed seconds in trace file.
+
+
